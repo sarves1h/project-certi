@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificate Generator — Vividhata Club</title>
+<link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class= "logo" href="https://vividhata.club/" target="_blank" rel="noopener noreferrer" aria-label="Vividhata Club — Home"></a>
+    <div class = "logotext">Certificate Generator</div></div>
+</header>
+
+<main class="container">
+
+  <!-- STEP 1: UPLOAD -->
+  <section id="screen-upload" class="card screen">
+    <h1>Generate Certificates in Bulk</h1>
+    <p class="subtitle">Upload a participant list and a certificate template. You'll pick where the name goes next.</p>
+
+    <div id="uploadErrors" class="alert alert-error hidden"></div>
+
+    <div class="form">
+      <div class="field">
+        <label for="csvInput">Participant CSV</label>
+        <input type="file" id="csvInput" accept=".csv">
+        <p class="hint">Must include a <code>name</code> column. An optional <code>email</code> column enables mailto links later.</p>
+      </div>
+
+      <div class="field">
+        <label for="templateInput">Certificate Template (PNG or JPG)</label>
+        <input type="file" id="templateInput" accept=".png,.jpg,.jpeg">
+        <p class="hint">Design your certificate elsewhere, leave blank space for the name, export as an image, upload it here.</p>
+      </div>
+
+      <button id="continueBtn" class="btn btn-primary" disabled>Continue → Position Name</button>
+    </div>
+
+    <div class="sample-box">
+      <strong>Sample CSV format:</strong>
+      <pre>name,email
+Aditi Sharma,aditi@example.com
+Rahul Verma,rahul@example.com
+Priya Singh,</pre>
+      <p class="hint">Don't have files handy? <a href="#" id="loadSampleBtn">Load sample data</a> to try the app.</p>
+    </div>
+  </section>
+
+  <!-- STEP 2: POSITION -->
+  <section id="screen-position" class="card wide screen hidden">
+    <h1>Place the Name on the Template</h1>
+    <p class="subtitle">Click anywhere on the template to set where the name goes. Preview uses <strong id="sampleNameLabel"></strong>, the first name in your CSV.</p>
+
+    <div class="summary-row" id="validationSummary"></div>
+
+    <div class="position-layout">
+      <div class="canvas-wrap">
+        <canvas id="previewCanvas"></canvas>
+        <p class="hint">Click on the image to move the name.</p>
+      </div>
+
+      <div class="controls">
+        <div class="field">
+          <label for="fontFamily">Font</label>
+          <select id="fontFamily">
+            <option value="serif">Serif (Georgia)</option>
+            <option value="sans">Sans (Arial)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="fontSize">Font size (% of image height)</label>
+          <input type="range" id="fontSize" min="2" max="15" step="0.5" value="6">
+          <span id="fontSizeVal">6%</span>
+        </div>
+
+        <div class="field inline">
+          <label for="boldToggle"><input type="checkbox" id="boldToggle"> Bold</label>
+        </div>
+
+        <div class="field">
+          <label for="colorPicker">Text color</label>
+          <input type="color" id="colorPicker" value="#1a1a1a">
+        </div>
+
+        <div class="field">
+          <label for="alignSelect">Alignment</label>
+          <select id="alignSelect">
+            <option value="center" selected>Center</option>
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+          </select>
+        </div>
+
+        <button id="generateBtn" class="btn btn-primary">Generate Certificates →</button>
+        <button id="backToUploadBtn" class="btn btn-link">← Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATING -->
+  <section id="screen-generating" class="card screen hidden">
+    <h1>Generating Certificates…</h1>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <p id="progressLabel">Starting…</p>
+    </div>
+  </section>
+
+  <!-- STEP 3: RESULT -->
+  <section id="screen-result" class="card screen hidden">
+    <h1>✅ Certificates Generated</h1>
+    <div class="summary-row" id="resultSummary"></div>
+    <div class="actions">
+      <button id="downloadZipBtn" class="btn btn-primary">⬇ Download All (ZIP)</button>
+    </div>
+    <div id="individualList" class="individual-list"></div>
+    <p><a href="#" id="startOverBtn">← Start a new batch</a></p>
+  </section>
+
+</main>
+
+<footer class="footer">Built for Vividhata Club — Automated Certificate Generator (runs entirely in your browser, no server needed)</footer>
+
+<!-- CDN libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
