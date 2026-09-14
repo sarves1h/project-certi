@@ -1,6 +1,6 @@
 # Automated Certificate Generator (HTML / CSS / JS — no backend)
 
-Built for the Vividhata Club Technical Team shortlisting task (Option 2).
+Built for the Vividhata Club Technical Team shortlisting task 
 
 Runs **entirely in the browser** — no Python, no server, no database. Upload a
 participant CSV and a certificate template image, click to place the name,
